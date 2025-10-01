@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Woca Elétrica - Projetos (Trial)</title>
+  <style>
+    /* Estilos Gerais */
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+    
+    /* Layout Principal */
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+    
+    /* Sidebar / Menu Lateral */
+    .sidebar {
+      width: 200px;
+      background-color: #1f3a4d;
+      color: white;
+      padding-top: 20px;
+    }
+    
+    .logo {
+      padding: 0 15px 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .logo img {
+      height: 40px;
+    }
+    
+    .menu-toggle {
+      color: white;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    
+    .sidebar-menu {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+    }
+    
+    .sidebar-menu li {
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .sidebar-menu li.active {
+      background-color: #ee594a;
+    }
+    
+    .sidebar-menu li:hover:not(.active) {
+      background-color: rgba(255,255,255,0.1);
+    }
+    
+    .sidebar-menu li i {
+      margin-right: 10px;
+      width: 20px;
+      text-align: center;
+    }
+    
+    .sidebar-menu a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      width: 100%;
+    }
+
+    .sidebar-menu .badge {
+      background-color: #ee594a;
+      color: white;
+      border-radius: 10px;
+      padding: 2px 6px;
+      font-size: 10px;
+      margin-left: 5px;
+    }
+    
+    /* Área Principal de Conteúdo */
+    .main-content {
+      flex: 1;
+      padding: 20px;
+      background-color: #fff;
+    }
+    
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 15px;
+    }
+    
+    .trial-info {
+      display: flex;
+      align-items: center;
+    }
+    
+    .trial-badge {
+      background-color: #64eeb8;
+      color: #1f3a4d;
+      padding: 5px 15px;
+      border-radius: 15px;
+      font-weight: bold;
+      position: relative;
+      cursor: help;
+    }
+    
+    .trial-badge:hover .tooltip {
+      display: block;
+    }
+    
+    .tooltip {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: 250px;
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      z-index: 100;
+      text-align: center;
+    }
+    
+    .tooltip button {
+      background-color: #ee594a;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 15px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+    }
+    
+    .user-info img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      margin-left: 10px;
+    }
+    
+    /* Área de Conteúdo Principal */
+    .content {
+      display: flex;
+      gap: 20px;
+    }
+    
+    /* Coluna da Timeline */
+    .timeline-container {
+      width: 350px;
+      background-color: #f7f7f7;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .timeline-container h2 {
+      margin-top: 0;
+      color: #1f3a4d;
+      border-bottom: 2px solid #ee594a;
+      padding-bottom: 10px;
+      font-size: 18px;
+    }
+    
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 5px;
+      bottom: 0;
+      width: 2px;
+      background-color: #64eeb8;
+    }
+    
+    .timeline-item {
+      position: relative;
+      margin-bottom: 25px;
+    }
+    
+    .timeline-item:before {
+      content: '';
+      position: absolute;
+      left: -30px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: #ee594a;
+      border: 2px solid #64eeb8;
+    }
+    
+    .timeline-item.completed:before {
+      background-color: #64eeb8;
+    }
+    
+    .timeline-content {
+      background-color: white;
+      border-radius: 5px;
+      padding: 15px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .timeline-content h3 {
+      margin-top: 0;
+      font-size: 16px;
+      color: #1f3a4d;
+    }
+    
+    .timeline-content p {
+      margin: 10px 0;
+      font-size: 14px;
+      color: #666;
+    }
+    
+    .reward {
+      display: inline-block;
+      color: #e06141;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    
+    .timeline-button {
+      background-color: #ee594a;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+    
+    .timeline-button:hover {
+      background-color: #d94a3c;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    /* Área de Projetos */
+    .projects-container {
+      flex: 1;
+    }
+    
+    /* Banner da Campanha do Mês */
+    .campaign-banner {
+      background-image: linear-gradient(to right, #e06141, #e14081);
+      color: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .campaign-banner h2 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+    
+    .campaign-banner p {
+      margin-bottom: 20px;
+    }
+    
+    .campaign-banner button {
+      background-color: #64eeb8;
+      color: #1f3a4d;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    
+    /* Galeria de Projetos */
+    .projects-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .project-card {
+      border: 1px solid #eee;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .project-image {
+      height: 150px;
+      background-color: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    
+    .project-image img {
+      width: 100%;
+      object-fit: cover;
+    }
+    
+    .project-details {
+      padding: 15px;
+    }
+    
+    .project-title {
+      margin: 0;
+      font-size: 16px;
+      color: #1f3a4d;
+    }
+    
+    .project-date {
+      color: #999;
+      font-size: 12px;
+      margin: 5px 0 0;
+    }
+    
+    .project-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+    }
+    
+    .project-actions button {
+      background: none;
+      border: none;
+      color: #666;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    .project-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .new-project-btn {
+      background-color: #ee594a;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      padding: 12px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-right: 15px;
+      display: flex;
+      align-items: center;
+      min-width: 140px;
+    }
+    
+    .new-project-btn i {
+      margin-right: 5px;
+    }
+    
+    .search-projects {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      max-width: 300px;
+      position: relative;
+    }
+    
+    .search-projects input {
+      flex: 1;
+      padding: 10px 15px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    
+    .search-projects button {
+      background: none;
+      border: none;
+      position: absolute;
+      right: 10px;
+      color: #aaa;
+      cursor: pointer;
+    }
+    
+    .favorites-filter {
+      margin-left: 15px;
+      display: flex;
+      align-items: center;
+      background-color: #f5f5f5;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid #ddd;
+    }
+    
+    .favorites-filter:hover {
+      background-color: #e9e9e9;
+    }
+    
+    .favorites-filter i {
+      color: #ee594a;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar / Menu Lateral -->
+    <div class="sidebar">
+      <div class="logo">
+        <img src="https://img.mailinblue.com/8153098/images/content_library/original/67c0cdfb74870a2cef13dc0a.png" alt="Woca Elétrica">
+        <button class="menu-toggle">≡</button>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li class="active">
+          <i>🏠</i>
+          <a href="#">Projetos</a>
+        </li>
+        <li>
+          <i>📊</i>
+          <a href="#">Cotações de materiais</a>
+        </li>
+        <li>
+          <i>🎓</i>
+          <a href="#">Woca Academy</a>
+          <span class="badge">Novo</span>
+        </li>
+        <li>
+          <i>📝</i>
+          <a href="#">Aprenda a Usar</a>
+        </li>
+        <li>
+          <i>🎁</i>
+          <a href="#">Ganhe 10 dias GRÁTIS!</a>
+        </li>
+        <li>
+          <i>❓</i>
+          <a href="#">AJUDA</a>
+        </li>
+        <li>
+          <i>🔗</i>
+          <a href="#">Links Úteis</a>
+        </li>
+        <li>
+          <i>💲</i>
+          <a href="#">Planos / Preços</a>
+        </li>
+      </ul>
+    </div>
+    
+    <!-- Área Principal de Conteúdo -->
+    <div class="main-content">
+      <!-- Header -->
+      <div class="header">
+        <h1>Projetos</h1>
+        <div class="user-info">
+          <div class="trial-info">
+            <div class="trial-badge">
+              Trial - 8 dias restantes
+              <div class="tooltip">
+                <p>Seu período de teste grátis termina em:</p>
+                <strong>22/05/2025</strong>
+                <p>Aproveite ao máximo!</p>
+                <button>Ganhe mais 10 dias</button>
+              </div>
+            </div>
+          </div>
+          <img src="/api/placeholder/35/35" alt="Avatar do Usuário">
+        </div>
+      </div>
+      
+      <!-- Área de Conteúdo Principal -->
+      <div class="content">
+        <!-- Coluna da Timeline -->
+        <div class="timeline-container">
+          <h2>Sua jornada no Woca</h2>
+          
+          <div class="timeline">
+            <!-- Item 1 -->
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <h3>Avalie o Woca</h3>
+                <p>Conte o que está achando do Woca até agora.</p>
+                <span class="reward">🏆 Ganhe mais 10 dias de teste grátis</span>
+                <button class="timeline-button">Avaliar agora</button>
+              </div>
+            </div>
+            
+            <!-- Item 2 -->
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <h3>Crie seu primeiro projeto</h3>
+                <p>Experimente criar um projeto elétrico simples para conhecer a ferramenta.</p>
+                <span class="reward">🏆 Ganhe um cupom de 5% de desconto</span>
+                <button class="timeline-button">Iniciar projeto</button>
+              </div>
+            </div>
+            
+            <!-- Item 3 -->
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <h3>Faça 3 desafios no Woca Academy</h3>
+                <p>Aprenda a usar todas as funcionalidades do Woca de forma prática.</p>
+                <span class="reward">🏆 Ganhe mais 5 dias de teste grátis</span>
+                <button class="timeline-button">Ir para Academy</button>
+              </div>
+            </div>
+            
+            <!-- Item 4 -->
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <h3>Entre no grupo de Novidades</h3>
+                <p>Junte-se à comunidade para ficar por dentro de todas as novidades.</p>
+                <span class="reward">🏆 Ganhe um cupom de 10% de desconto</span>
+                <button class="timeline-button">Entrar no grupo</button>
+              </div>
+            </div>
+            
+            <!-- Item 5 -->
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <h3>Gere seu primeiro orçamento</h3>
+                <p>Monte uma lista de materiais e gere um orçamento para seus clientes.</p>
+                <span class="reward">🏆 Ganhe um cupom de 20% de desconto</span>
+                <button class="timeline-button">Gerar orçamento</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Área de Projetos -->
+        <div class="projects-container">
+          <!-- Banner da Campanha do Mês -->
+          <div class="campaign-banner">
+            <h2>⚡ Promoção Especial - Plano Advanced</h2>
+            <p>Compre 3 meses e ganhe 1 mês grátis na assinatura do plano Advanced!</p>
+            <button>Ver oferta</button>
+          </div>
+          
+          <!-- Botão Novo Projeto -->
+          <div class="project-header">
+            <button class="new-project-btn">
+              <i>+</i> Novo Projeto
+            </button>
+            
+            <div class="search-projects">
+              <input type="text" placeholder="Pesquisar projetos...">
+              <button>🔍</button>
+            </div>
+            
+            <div class="favorites-filter">
+              <i>⭐</i> Favoritos
+            </div>
+          </div>
+          
+          <!-- Galeria de Projetos -->
+          <div class="projects-gallery">
+            <!-- Projeto 1 -->
+            <div class="project-card">
+              <div class="project-image">
+                <img src="/api/placeholder/250/150" alt="Miniatura do Projeto">
+              </div>
+              <div class="project-details">
+                <h3 class="project-title">Projeto sem título</h3>
+                <p class="project-date">Modificado em 28/04/2025 07:01</p>
+                <div class="project-actions">
+                  <button>✏️</button>
+                  <button>⭐</button>
+                  <button>🗑️</button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Projeto 2 -->
+            <div class="project-card">
+              <div class="project-image">
+                <img src="/api/placeholder/250/150" alt="Miniatura do Projeto">
+              </div>
+              <div class="project-details">
+                <h3 class="project-title">Projeto sem título</h3>
+                <p class="project-date">Modificado em 03/04/2025 12:10</p>
+                <div class="project-actions">
+                  <button>✏️</button>
+                  <button>⭐</button>
+                  <button>🗑️</button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Projeto 3 -->
+            <div class="project-card">
+              <div class="project-image">
+                <img src="/api/placeholder/250/150" alt="Miniatura do Projeto">
+              </div>
+              <div class="project-details">
+                <h3 class="project-title">Projeto sem título</h3>
+                <p class="project-date">Modificado em 03/04/2025 12:10</p>
+                <div class="project-actions">
+                  <button>✏️</button>
+                  <button>⭐</button>
+                  <button>🗑️</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
